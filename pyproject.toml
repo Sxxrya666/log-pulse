@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "log-pulse"
+version = "1.4.0"
+description = "AI-powered log analyzer for CI environments using LLMs"
+readme = "README.md"
+license = "MIT"
+authors = [
+    {name = "Srihari", email = "sxxrya.dev@gmail.com"}
+]
+maintainers = [
+    {name = "Srihari", email = "sxxrya.dev@gmail.com"}
+]
+keywords = ["unity", "build", "log", "analyzer", "ci", "automation", "ai", "llm", "root-cause-analysis"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Build Tools",
+    "Topic :: Software Development :: Debuggers",
+    "Topic :: System :: Logging",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.9"
+dependencies = [
+    "anthropic>=0.34.0",
+    "google-genai>=1.0.0",
+    "openai>=1.0.0",
+    "boto3>=1.28.0",
+    "click>=8.1.0",
+    "requests>=2.31.0",
+    "tiktoken>=0.5.0",
+    "langchain-text-splitters>=0.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/sxxrya/log-pulse"
+Repository = "https://github.com/sxxrya/log-pulse"
+Issues = "https://github.com/sxxrya/log-pulse/issues"
+Documentation = "https://github.com/sxxrya/log-pulse#readme"
+
+[project.scripts]
+log-pulse = "log_pulse.analyze_log:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+log_pulse = [
+    "prompts/*.txt",
+    "patterns/*.txt",
+]
+
+[tool.setuptools.exclude-package-data]
+"*" = ["__pycache__", "*.pyc", "*.pyo"]
